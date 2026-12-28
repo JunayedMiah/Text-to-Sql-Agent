@@ -7,6 +7,7 @@ import pandas as pd
 
 CSV_PATH = Path("data/raw/online_retail_II.csv")
 DB_PATH = Path("data/shop.duckdb")
+GOLD_SQL = Path(__file__).with_name("gold.sql")
 
 ORDERS_SQL = """
 create or replace table orders as
@@ -28,13 +29,18 @@ where Quantity > 0
 """
 
 
+def build(raw: pd.DataFrame, con: duckdb.DuckDBPyConnection) -> None:
+    con.register("raw", raw)
+    con.execute(ORDERS_SQL)
+    con.execute(GOLD_SQL.read_text(encoding="utf-8"))
+    
+    
 def main() -> None:
     raw = pd.read_csv(CSV_PATH, encoding="ISO-8859-1", dtype={"Invoice": str, "StockCode": str})
     print(f"Raw rows: {len(raw):,}")
     
     with duckdb.connect(str(DB_PATH)) as con:
-        con.register("raw", raw)
-        con.execute(ORDERS_SQL)
+        build(raw, con)
         
         rows, orders, customers, revenue, first_order, last_order = con.execute(
             """ 
