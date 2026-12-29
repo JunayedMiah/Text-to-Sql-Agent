@@ -33,15 +33,15 @@ def build(raw: pd.DataFrame, con: duckdb.DuckDBPyConnection) -> None:
     con.register("raw", raw)
     con.execute(ORDERS_SQL)
     con.execute(GOLD_SQL.read_text(encoding="utf-8"))
-    
-    
+
+
 def main() -> None:
     raw = pd.read_csv(CSV_PATH, encoding="ISO-8859-1", dtype={"Invoice": str, "StockCode": str})
     print(f"Raw rows: {len(raw):,}")
-    
+
     with duckdb.connect(str(DB_PATH)) as con:
         build(raw, con)
-        
+
         rows, orders, customers, revenue, first_order, last_order = con.execute(
             """ 
                 select count(*), 
@@ -53,7 +53,7 @@ def main() -> None:
                 from orders
             """
         ).fetchone()
-    
+
     print(f"Clean rows:   {rows:,}")
     print(f"Orders:       {orders:,}")
     print(f"Customers:    {customers:,}")
