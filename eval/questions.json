@@ -39,73 +39,73 @@
     "id": "d07",
     "split": "dev",
     "question": "Show the revenue per month in 2011. Return month as YYYY-MM and revenue.",
-    "sql": "TODO"
+    "sql": "select strftime(sale_date, '%Y-%m'), sum(total_revenue) from daily_sales where year(sale_date) = 2011 group by 1"
   },
   {
     "id": "d08",
     "split": "dev",
     "question": "Which product was bought by the most different customers? Return only the description.",
-    "sql": "TODO"
+    "sql": "select description from product_sales order by unique_buyers desc limit 1"
   },
   {
     "id": "d09",
     "split": "dev",
     "question": "What is the average order value in France?",
-    "sql": "TODO"
+    "sql": "select avg_order_value from country_sales where country = 'France'"
   },
   {
     "id": "d10",
     "split": "dev",
     "question": "What percentage (0 to 100) of the total revenue comes from the United Kingdom?",
-    "sql": "TODO"
+    "sql": "select (100 * (sum(total_revenue) filter (where country = 'United Kingdom')) / sum(total_revenue)) from country_sales"
   },
   {
     "id": "d11",
     "split": "dev",
     "question": "On which date was the revenue highest? Return only the date.",
-    "sql": "TODO"
+    "sql": "select sale_date from daily_sales order by total_revenue desc limit 1"
   },
   {
     "id": "d12",
     "split": "dev",
     "question": "What is the average monetary value of customers in the Champions segment?",
-    "sql": "TODO"
+    "sql": "select avg(monetary_value) from customer_segments where customer_segment = 'Champions'"
   },
   {
     "id": "d13",
     "split": "dev",
     "question": "Which segment has the highest total monetary value? Return only the segment.",
-    "sql": "TODO"
+    "sql": "select customer_segment from customer_segments group by customer_segment order by sum(monetary_value) desc limit 1"
   },
   {
     "id": "d14",
     "split": "dev",
     "question": "How much revenue did each customer segment bring in November 2011? Return segment and revenue.",
-    "sql": "TODO"
+    "sql": "select s.customer_segment, sum(o.total_amount) from orders o join customer_segments s using (customer_id) where strftime(o.invoice_date, '%Y-%m') = '2011-11' group by 1"
   },
   {
     "id": "d15",
     "split": "dev",
     "question": "Wie viele Bestellungen gab es im Oktober 2011?",
-    "sql": "TODO"
+    "sql": "select count(distinct invoice) from orders where strftime(invoice_date, '%Y-%m') = '2011-10'"
   },
   {
     "id": "d16",
     "split": "dev",
     "question": "Welche 3 Produkte haben die höchste verkaufte Stückzahl? Gib Beschreibung und Stückzahl zurück.",
-    "sql": "TODO"
+    "sql": "select description, total_quantity_sold from product_sales order by total_quantity_sold desc limit 3"
   },
   {
     "id": "d17",
     "split": "dev",
     "question": "By how many percent did the revenue grow from October 2011 to November 2011?",
-    "sql": "TODO"
+    "sql": "with m as (select strftime(sale_date, '%Y-%m') as month, sum(total_revenue) as revenue from daily_sales group by 1) select 100 * (n.revenue - o.revenue) / o.revenue from m n, m o where n.month = '2011-11' and o.month = '2011-10'"
   },
   {
     "id": "d18",
     "split": "dev",
     "question": "How many customers bought something in both September 2011 and November 2011?",
-    "sql": "TODO"
+    "sql": "select count(*) from (select customer_id from orders where strftime(invoice_date, '%Y-%m') in ('2011-09', '2011-11') group by 1 having count(distinct strftime(invoice_date, '%Y-%m')) = 2)"
   },
   {
     "id": "d19",
