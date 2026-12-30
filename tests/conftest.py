@@ -1,3 +1,6 @@
+import json
+from types import SimpleNamespace
+
 import duckdb
 import pandas as pd
 import pytest
@@ -28,3 +31,20 @@ def small_db(tmp_path, monkeypatch):
     with duckdb.connect(str(path)) as con:
         build(RAW, con)
     monkeypatch.setattr(config, "DB_PATH", str(path))
+
+
+class FakeLLM:
+    """Gives prepared replies instead of calling a real LLM, and remembers the messages."""
+
+    def __init__(self, *replies):
+        self.replies = list(replies)
+        self.calls = []
+        self.chat = SimpleNamespace(completions=SimpleNamespace(create=self.create))
+
+    def create(self, messages, **kwargs):
+        self.calls.append(list(messages))
+        reply = self.replies.pop(0)
+        if isinstance(reply, Exception):
+            raise reply
+        content = reply if isinstance(reply, str) else json.dumps(reply)
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=content))])
