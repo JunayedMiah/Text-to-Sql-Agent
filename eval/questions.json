@@ -1,0 +1,242 @@
+[
+  {
+    "id": "d01",
+    "split": "dev",
+    "question": "How many customers do we have?",
+    "sql": "select count(*) from customer_segments"
+  },
+  {
+    "id": "d02",
+    "split": "dev",
+    "question": "What is our total revenue?",
+    "sql": "select sum(total_amount) from orders"
+  },
+  {
+    "id": "d03",
+    "split": "dev",
+    "question": "How many orders came from Germany?",
+    "sql": "select total_orders from country_sales where country = 'Germany'"
+  },
+  {
+    "id": "d04",
+    "split": "dev",
+    "question": "Which 5 countries have the highest revenue? Return country and revenue.",
+    "sql": "select country, total_revenue from country_sales order by total_revenue desc limit 5"
+  },
+  {
+    "id": "d05",
+    "split": "dev",
+    "question": "How many customers are in each segment? Return segment and number of customers.",
+    "sql": "select customer_segment, count(*) from customer_segments group by customer_segment"
+  },
+  {
+    "id": "d06",
+    "split": "dev",
+    "question": "What was the revenue in November 2011?",
+    "sql": "select sum(total_revenue) from daily_sales where sale_date between '2011-11-01' and '2011-11-30'"
+  },
+  {
+    "id": "d07",
+    "split": "dev",
+    "question": "Show the revenue per month in 2011. Return month as YYYY-MM and revenue.",
+    "sql": "TODO"
+  },
+  {
+    "id": "d08",
+    "split": "dev",
+    "question": "Which product was bought by the most different customers? Return only the description.",
+    "sql": "TODO"
+  },
+  {
+    "id": "d09",
+    "split": "dev",
+    "question": "What is the average order value in France?",
+    "sql": "TODO"
+  },
+  {
+    "id": "d10",
+    "split": "dev",
+    "question": "What percentage (0 to 100) of the total revenue comes from the United Kingdom?",
+    "sql": "TODO"
+  },
+  {
+    "id": "d11",
+    "split": "dev",
+    "question": "On which date was the revenue highest? Return only the date.",
+    "sql": "TODO"
+  },
+  {
+    "id": "d12",
+    "split": "dev",
+    "question": "What is the average monetary value of customers in the Champions segment?",
+    "sql": "TODO"
+  },
+  {
+    "id": "d13",
+    "split": "dev",
+    "question": "Which segment has the highest total monetary value? Return only the segment.",
+    "sql": "TODO"
+  },
+  {
+    "id": "d14",
+    "split": "dev",
+    "question": "How much revenue did each customer segment bring in November 2011? Return segment and revenue.",
+    "sql": "TODO"
+  },
+  {
+    "id": "d15",
+    "split": "dev",
+    "question": "Wie viele Bestellungen gab es im Oktober 2011?",
+    "sql": "TODO"
+  },
+  {
+    "id": "d16",
+    "split": "dev",
+    "question": "Welche 3 Produkte haben die höchste verkaufte Stückzahl? Gib Beschreibung und Stückzahl zurück.",
+    "sql": "TODO"
+  },
+  {
+    "id": "d17",
+    "split": "dev",
+    "question": "By how many percent did the revenue grow from October 2011 to November 2011?",
+    "sql": "TODO"
+  },
+  {
+    "id": "d18",
+    "split": "dev",
+    "question": "How many customers bought something in both September 2011 and November 2011?",
+    "sql": "TODO"
+  },
+  {
+    "id": "d19",
+    "split": "dev",
+    "question": "What is our profit margin per product?",
+    "sql": null
+  },
+  {
+    "id": "d20",
+    "split": "dev",
+    "question": "Wie alt sind unsere Kunden im Durchschnitt?",
+    "sql": null
+  },
+  {
+    "id": "t01",
+    "split": "test",
+    "question": "How many orders do we have in total?",
+    "sql": "TODO"
+  },
+  {
+    "id": "t02",
+    "split": "test",
+    "question": "How many customers have not ordered for more than 180 days?",
+    "sql": "TODO"
+  },
+  {
+    "id": "t03",
+    "split": "test",
+    "question": "How many orders did we get on 1 December 2010?",
+    "sql": "TODO"
+  },
+  {
+    "id": "t04",
+    "split": "test",
+    "question": "Which 3 countries have the most customers? Return country and number of customers.",
+    "sql": "TODO"
+  },
+  {
+    "id": "t05",
+    "split": "test",
+    "question": "Which countries have more than 20 but fewer than 90 customers? Return only the country.",
+    "sql": "TODO"
+  },
+  {
+    "id": "t06",
+    "split": "test",
+    "question": "How many customers ordered exactly once?",
+    "sql": "TODO"
+  },
+  {
+    "id": "t07",
+    "split": "test",
+    "question": "What was the average order value in December 2010?",
+    "sql": "TODO"
+  },
+  {
+    "id": "t08",
+    "split": "test",
+    "question": "What is the revenue per weekday? Return the English weekday name and the revenue.",
+    "sql": "TODO"
+  },
+  {
+    "id": "t09",
+    "split": "test",
+    "question": "Which customer spent the most money? Return customer ID and amount.",
+    "sql": "TODO"
+  },
+  {
+    "id": "t10",
+    "split": "test",
+    "question": "Which 3 products have the highest revenue in Germany? Return stock code and revenue.",
+    "sql": "TODO"
+  },
+  {
+    "id": "t11",
+    "split": "test",
+    "question": "How many Champions ordered from Germany?",
+    "sql": "TODO"
+  },
+  {
+    "id": "t12",
+    "split": "test",
+    "question": "What percentage (0 to 100) of all orders came from outside the United Kingdom?",
+    "sql": "TODO"
+  },
+  {
+    "id": "t13",
+    "split": "test",
+    "question": "Which month had the most orders? Return only the month as YYYY-MM.",
+    "sql": "TODO"
+  },
+  {
+    "id": "t14",
+    "split": "test",
+    "question": "How many customers placed their first order in each month of 2011? Return month as YYYY-MM and number of customers.",
+    "sql": "TODO"
+  },
+  {
+    "id": "t15",
+    "split": "test",
+    "question": "Show the running total of revenue per day in December 2011, starting at 1 December. Return date and running total.",
+    "sql": "TODO"
+  },
+  {
+    "id": "t16",
+    "split": "test",
+    "question": "Wie hoch war der Umsatz in Deutschland im Jahr 2011?",
+    "sql": "TODO"
+  },
+  {
+    "id": "t17",
+    "split": "test",
+    "question": "Welcher Kunde aus Deutschland hat die meisten Bestellungen? Gib nur die Kundennummer zurück.",
+    "sql": "TODO"
+  },
+  {
+    "id": "t18",
+    "split": "test",
+    "question": "Wie viel Prozent (0 bis 100) der Kunden gehören zum Segment Hibernating?",
+    "sql": "TODO"
+  },
+  {
+    "id": "t19",
+    "split": "test",
+    "question": "Which supplier delivers our best-selling product?",
+    "sql": null
+  },
+  {
+    "id": "t20",
+    "split": "test",
+    "question": "Wie viele Kunden haben über die App bestellt?",
+    "sql": null
+  }
+]
