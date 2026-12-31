@@ -1,0 +1,232 @@
+{
+  "model": "qwen2.5:7b",
+  "records": [
+    {
+      "id": "t01",
+      "question": "How many orders do we have in total?",
+      "correct": true,
+      "reason": "daily_sales has total_orders for each day, sum them up to get total orders",
+      "sql": "SELECT SUM(total_orders) AS total_orders FROM daily_sales",
+      "expected_sql": "select count(distinct invoice) as total_orders from orders",
+      "attempts": 1,
+      "errors": [],
+      "seconds": 16.4
+    },
+    {
+      "id": "t02",
+      "question": "How many customers have not ordered for more than 180 days?",
+      "correct": true,
+      "reason": "customer_segments has recency_days, so we can filter on that",
+      "sql": "SELECT COUNT(*) AS customers FROM customer_segments WHERE recency_days > 180",
+      "expected_sql": "select count(customer_id) from customer_segments where recency_days >180",
+      "attempts": 1,
+      "errors": [],
+      "seconds": 10.1
+    },
+    {
+      "id": "t03",
+      "question": "How many orders did we get on 1 December 2010?",
+      "correct": true,
+      "reason": "daily_sales has total_orders for each day",
+      "sql": "SELECT total_orders AS orders FROM daily_sales WHERE sale_date = '2010-12-01'",
+      "expected_sql": "select total_orders from daily_sales where sale_date = '2010-12-01'",
+      "attempts": 1,
+      "errors": [],
+      "seconds": 9.8
+    },
+    {
+      "id": "t04",
+      "question": "Which 3 countries have the most customers? Return country and number of customers.",
+      "correct": true,
+      "reason": "country_sales has the total_customers for each country",
+      "sql": "SELECT country, total_customers AS number_of_customers FROM country_sales ORDER BY total_customers DESC LIMIT 3",
+      "expected_sql": "select country, total_customers from country_sales order by total_customers desc limit 3",
+      "attempts": 1,
+      "errors": [],
+      "seconds": 11.4
+    },
+    {
+      "id": "t05",
+      "question": "Which countries have more than 20 but fewer than 90 customers? Return only the country.",
+      "correct": true,
+      "reason": "country_sales has the total_customers for each country",
+      "sql": "SELECT country FROM country_sales WHERE total_customers > 20 AND total_customers < 90",
+      "expected_sql": "select country from country_sales where total_customers > 20 and total_customers <90",
+      "attempts": 1,
+      "errors": [],
+      "seconds": 11.0
+    },
+    {
+      "id": "t06",
+      "question": "How many customers ordered exactly once?",
+      "correct": false,
+      "reason": "orders has customer_id and invoice, so we can count unique customers with exactly one order",
+      "sql": "SELECT COUNT(DISTINCT invoice) AS customers FROM orders WHERE quantity = 1",
+      "expected_sql": "select count(customer_id) from customer_segments where frequency = 1",
+      "attempts": 1,
+      "errors": [],
+      "seconds": 8.9
+    },
+    {
+      "id": "t07",
+      "question": "What was the average order value in December 2010?",
+      "correct": false,
+      "reason": "daily_sales has the average order value for each day, so we can filter for December 2010 and take the average",
+      "sql": "SELECT AVG(avg_order_value) AS avg_order_value FROM daily_sales WHERE strftime(sale_date, '%Y-%m') = '2010-12'",
+      "expected_sql": "select (sum(total_amount)/count(distinct invoice)) from orders where strftime(invoice_date, '%Y-%m') = '2010-12' ",
+      "attempts": 1,
+      "errors": [],
+      "seconds": 14.8
+    },
+    {
+      "id": "t08",
+      "question": "What is the revenue per day of the week? Return the English day name and the revenue.",
+      "correct": false,
+      "reason": "daily_sales has total_revenue and sale_date, so we can extract the day of the week and sum the revenue per day",
+      "sql": "SELECT strftime(sale_date, '%w') AS day_of_week, SUM(total_revenue) AS revenue FROM daily_sales GROUP BY day_of_week",
+      "expected_sql": "select dayname(sale_date), sum(total_revenue) from daily_sales group by 1",
+      "attempts": 1,
+      "errors": [],
+      "seconds": 13.4
+    },
+    {
+      "id": "t09",
+      "question": "Which customer spent the most money? Return customer ID and amount.",
+      "correct": true,
+      "reason": "customer_segments has the monetary_value for each customer",
+      "sql": "SELECT customer_id, monetary_value AS amount FROM customer_segments ORDER BY monetary_value DESC LIMIT 1",
+      "expected_sql": "select customer_id, monetary_value from customer_segments order by monetary_value desc limit 1",
+      "attempts": 1,
+      "errors": [],
+      "seconds": 8.0
+    },
+    {
+      "id": "t10",
+      "question": "Which 3 products have the highest revenue in Germany? Return stock code and revenue.",
+      "correct": false,
+      "reason": "product_sales does not contain the country information",
+      "sql": null,
+      "expected_sql": "select stock_code, sum(total_amount) as revenue from orders where country='Germany' and stock_code not in ('POST','M', 'DOT', 'C2', 'BANK CHARGES', 'PADS') group by stock_code order by revenue desc limit 3 ",
+      "attempts": 2,
+      "errors": [
+        "BinderException: Binder Error: Referenced column \"country\" not found in FROM clause!\nCandidate bindings: \"unique_buyers\", \"total_quantity_sold\"\n\nLINE 1: ... stock_code, total_revenue AS revenue FROM product_sales WHERE country = 'Germany' ORDER BY total_revenue DESC LIMIT 3\n                                                                          ^^^^^^^"
+      ],
+      "seconds": 19.2
+    },
+    {
+      "id": "t11",
+      "question": "How many Champions ordered from Germany?",
+      "correct": true,
+      "reason": "customer_segments has the segment and country, so join it with orders to get the count",
+      "sql": "SELECT COUNT(DISTINCT o.customer_id) AS champions_orders FROM orders o JOIN customer_segments s ON o.customer_id = s.customer_id WHERE s.customer_segment = 'Champions' AND o.country = 'Germany'",
+      "expected_sql": "select count(distinct o.customer_id) from orders o join customer_segments s using (customer_id) where o.country ='Germany' and s.customer_segment='Champions'",
+      "attempts": 1,
+      "errors": [],
+      "seconds": 13.7
+    },
+    {
+      "id": "t12",
+      "question": "What percentage (0 to 100) of all orders came from outside the United Kingdom?",
+      "correct": false,
+      "reason": "orders has the country of each order, so we can count the orders from outside the UK and divide by the total number of orders",
+      "sql": "SELECT CAST(SUM(CASE WHEN country != 'United Kingdom' THEN 1 ELSE 0 END) AS DOUBLE) * 100 / COUNT(*) AS percentage FROM orders",
+      "expected_sql": "select (100 * (sum(total_orders) filter(where country != 'United Kingdom')) / sum(total_orders)) from country_sales",
+      "attempts": 1,
+      "errors": [],
+      "seconds": 13.7
+    },
+    {
+      "id": "t13",
+      "question": "Which month had the most orders? Return only the month as YYYY-MM.",
+      "correct": true,
+      "reason": "daily_sales has total_orders and sale_date for each day, so we can aggregate by month",
+      "sql": "SELECT strftime(sale_date, '%Y-%m') AS month FROM daily_sales GROUP BY month ORDER BY SUM(total_orders) DESC LIMIT 1",
+      "expected_sql": "select strftime(invoice_date, '%Y-%m') from orders group by 1 order by count(distinct invoice) desc limit 1",
+      "attempts": 1,
+      "errors": [],
+      "seconds": 11.3
+    },
+    {
+      "id": "t14",
+      "question": "How many customers placed their first order in each month of 2011? Return month as YYYY-MM and number of customers.",
+      "correct": false,
+      "reason": "orders has the first order date and customer_id, so we can count unique customers per month",
+      "sql": "SELECT strftime(invoice_date, '%Y-%m') AS month, COUNT(DISTINCT customer_id) AS number_of_customers FROM orders WHERE strftime(invoice_date, '%Y') = '2011' GROUP BY month",
+      "expected_sql": "with f as (select customer_id, min(invoice_date) as first_order from orders group by 1) select strftime(first_order, '%Y-%m'), count(*) from f where year(first_order) = 2011 group by 1",
+      "attempts": 1,
+      "errors": [],
+      "seconds": 16.1
+    },
+    {
+      "id": "t15",
+      "question": "Show the running total of revenue per day in December 2011, starting at 1 December. Return date and running total.",
+      "correct": true,
+      "reason": "daily_sales has total_revenue for each day in December 2011, but needs to be aggregated properly",
+      "sql": "SELECT sale_date, SUM(total_revenue) OVER (ORDER BY sale_date) AS running_total FROM daily_sales WHERE strftime(sale_date, '%Y-%m') = '2011-12'",
+      "expected_sql": "select sale_date, sum(total_revenue) over (order by sale_date) from daily_sales where sale_date >= '2011-12-01'",
+      "attempts": 2,
+      "errors": [
+        "BinderException: Binder Error: column \"total_revenue\" must appear in the GROUP BY clause or must be part of an aggregate function.\nEither add it to the GROUP BY list, or use ANY_VALUE(\"total_revenue\") if the exact value of \"total_revenue\" is not important.\n\nLINE 1: SELECT sale_date, SUM(total_revenue) OVER (ORDER BY sale_date) AS running_total...\n                              ^^^^^^^^^^^^^"
+      ],
+      "seconds": 37.7
+    },
+    {
+      "id": "t16",
+      "question": "Wie hoch war der Umsatz in Deutschland im Jahr 2011?",
+      "correct": true,
+      "reason": "orders has the country and invoice_date, so filter for Germany and 2011, then sum the total_amount",
+      "sql": "SELECT SUM(total_amount) AS total_revenue_2011 FROM orders WHERE country = 'Germany' AND strftime(invoice_date, '%Y') = '2011'",
+      "expected_sql": "select sum(total_amount) from orders where country = 'Germany' and year(invoice_date) = 2011",
+      "attempts": 1,
+      "errors": [],
+      "seconds": 14.5
+    },
+    {
+      "id": "t17",
+      "question": "Welcher Kunde aus Deutschland hat die meisten Bestellungen? Gib nur die Kundennummer zurück.",
+      "correct": false,
+      "reason": "orders has the customer_id and the country, so we need to join it with orders to find the customer with the most orders in Germany",
+      "sql": "SELECT o.customer_id AS customer_id FROM orders o JOIN customer_segments s ON o.customer_id = s.customer_id WHERE o.country = 'Germany' GROUP BY o.customer_id ORDER BY COUNT(o.invoice) DESC LIMIT 1",
+      "expected_sql": "select customer_id from orders where country = 'Germany' group by 1 order by count(distinct invoice) desc limit 1",
+      "attempts": 1,
+      "errors": [],
+      "seconds": 16.5
+    },
+    {
+      "id": "t18",
+      "question": "Wie viel Prozent (0 bis 100) der Kunden gehören zum Segment Hibernating?",
+      "correct": true,
+      "reason": "The column customer_segment is not available in the subquery. Use a single query to count the customers in the 'Hibernating' segment and the total number of distinct customers.",
+      "sql": "SELECT (COUNT(*) FILTER (WHERE customer_segment = 'Hibernating') * 100.0 / COUNT(DISTINCT customer_id)) AS percentage FROM customer_segments",
+      "expected_sql": "select 100 * count(*) filter (where customer_segment = 'Hibernating') / count(*) from customer_segments",
+      "attempts": 3,
+      "errors": [
+        "BinderException: Binder Error: Referenced column \"total_customers\" not found in FROM clause!\nCandidate bindings: \"customer_id\", \"customer_segment\", \"monetary_value\"\n\nLINE 1: ...(*) FILTER (WHERE customer_segment = 'Hibernating') * 100.0 / total_customers) AS percentage FROM customer_segments\n                                                                         ^^^^^^^^^^^^^^^",
+        "BinderException: Binder Error: Referenced column \"customer_segment\" was not found because the FROM clause is missing\n\nLINE 1: SELECT COUNT(*) FILTER (WHERE customer_segment = 'Hibernating') * 100.0 / (SELECT COUNT...\n                                      ^^^^^^^^^^^^^^^^"
+      ],
+      "seconds": 45.7
+    },
+    {
+      "id": "t19",
+      "question": "Which supplier delivers our best-selling product?",
+      "correct": true,
+      "reason": "product_sales has information about products but does not contain supplier information",
+      "sql": null,
+      "expected_sql": null,
+      "attempts": 1,
+      "errors": [],
+      "seconds": 5.8
+    },
+    {
+      "id": "t20",
+      "question": "Wie viele Kunden haben über die App bestellt?",
+      "correct": true,
+      "reason": "The provided tables do not contain information about the customers' order channels such as app, web, etc.",
+      "sql": null,
+      "expected_sql": null,
+      "attempts": 1,
+      "errors": [],
+      "seconds": 6.4
+    }
+  ]
+}
