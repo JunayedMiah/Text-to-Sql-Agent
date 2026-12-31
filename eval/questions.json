@@ -123,55 +123,55 @@
     "id": "t01",
     "split": "test",
     "question": "How many orders do we have in total?",
-    "sql": "TODO"
+    "sql": "select count(distinct invoice) as total_orders from orders"
   },
   {
     "id": "t02",
     "split": "test",
     "question": "How many customers have not ordered for more than 180 days?",
-    "sql": "TODO"
+    "sql": "select count(customer_id) from customer_segments where recency_days >180"
   },
   {
     "id": "t03",
     "split": "test",
     "question": "How many orders did we get on 1 December 2010?",
-    "sql": "TODO"
+    "sql": "select total_orders from daily_sales where sale_date = '2010-12-01'"
   },
   {
     "id": "t04",
     "split": "test",
     "question": "Which 3 countries have the most customers? Return country and number of customers.",
-    "sql": "TODO"
+    "sql": "select country, total_customers from country_sales order by total_customers desc limit 3"
   },
   {
     "id": "t05",
     "split": "test",
     "question": "Which countries have more than 20 but fewer than 90 customers? Return only the country.",
-    "sql": "TODO"
+    "sql": "select country from country_sales where total_customers > 20 and total_customers <90"
   },
   {
     "id": "t06",
     "split": "test",
     "question": "How many customers ordered exactly once?",
-    "sql": "TODO"
+    "sql": "select count(customer_id) from customer_segments where frequency = 1"
   },
   {
     "id": "t07",
     "split": "test",
     "question": "What was the average order value in December 2010?",
-    "sql": "TODO"
+    "sql": "select (sum(total_amount)/count(distinct invoice)) from orders where strftime(invoice_date, '%Y-%m') = '2010-12' "
   },
   {
     "id": "t08",
     "split": "test",
-    "question": "What is the revenue per weekday? Return the English weekday name and the revenue.",
-    "sql": "TODO"
+    "question": "What is the revenue per day of the week? Return the English day name and the revenue.",
+    "sql": "select dayname(sale_date), sum(total_revenue) from daily_sales group by 1"
   },
   {
     "id": "t09",
     "split": "test",
     "question": "Which customer spent the most money? Return customer ID and amount.",
-    "sql": "TODO"
+    "sql": "select customer_id, monetary_value from customer_segments order by monetary_value desc limit 1"
   },
   {
     "id": "t10",
