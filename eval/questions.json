@@ -177,55 +177,55 @@
     "id": "t10",
     "split": "test",
     "question": "Which 3 products have the highest revenue in Germany? Return stock code and revenue.",
-    "sql": "TODO"
+    "sql": "select stock_code, sum(total_amount) as revenue from orders where country='Germany' and stock_code not in ('POST','M', 'DOT', 'C2', 'BANK CHARGES', 'PADS') group by stock_code order by revenue desc limit 3 "
   },
   {
     "id": "t11",
     "split": "test",
     "question": "How many Champions ordered from Germany?",
-    "sql": "TODO"
+    "sql": "select count(distinct o.customer_id) from orders o join customer_segments s using (customer_id) where o.country ='Germany' and s.customer_segment='Champions'"
   },
   {
     "id": "t12",
     "split": "test",
     "question": "What percentage (0 to 100) of all orders came from outside the United Kingdom?",
-    "sql": "TODO"
+    "sql": "select (100 * (sum(total_orders) filter(where country != 'United Kingdom')) / sum(total_orders)) from country_sales"
   },
   {
     "id": "t13",
     "split": "test",
     "question": "Which month had the most orders? Return only the month as YYYY-MM.",
-    "sql": "TODO"
+    "sql": "select strftime(invoice_date, '%Y-%m') from orders group by 1 order by count(distinct invoice) desc limit 1"
   },
   {
     "id": "t14",
     "split": "test",
     "question": "How many customers placed their first order in each month of 2011? Return month as YYYY-MM and number of customers.",
-    "sql": "TODO"
+    "sql": "with f as (select customer_id, min(invoice_date) as first_order from orders group by 1) select strftime(first_order, '%Y-%m'), count(*) from f where year(first_order) = 2011 group by 1"
   },
   {
     "id": "t15",
     "split": "test",
     "question": "Show the running total of revenue per day in December 2011, starting at 1 December. Return date and running total.",
-    "sql": "TODO"
+    "sql": "select sale_date, sum(total_revenue) over (order by sale_date) from daily_sales where sale_date >= '2011-12-01'"
   },
   {
     "id": "t16",
     "split": "test",
     "question": "Wie hoch war der Umsatz in Deutschland im Jahr 2011?",
-    "sql": "TODO"
+    "sql": "select sum(total_amount) from orders where country = 'Germany' and year(invoice_date) = 2011"
   },
   {
     "id": "t17",
     "split": "test",
     "question": "Welcher Kunde aus Deutschland hat die meisten Bestellungen? Gib nur die Kundennummer zurück.",
-    "sql": "TODO"
+    "sql": "select customer_id from orders where country = 'Germany' group by 1 order by count(distinct invoice) desc limit 1"
   },
   {
     "id": "t18",
     "split": "test",
     "question": "Wie viel Prozent (0 bis 100) der Kunden gehören zum Segment Hibernating?",
-    "sql": "TODO"
+    "sql": "select 100 * count(*) filter (where customer_segment = 'Hibernating') / count(*) from customer_segments"
   },
   {
     "id": "t19",
