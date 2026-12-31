@@ -79,7 +79,7 @@ comment on table orders is 'One row per product line of an order. One order has 
 comment on column orders.invoice is 'Order number';
 comment on column orders.stock_code is 'Product code. POST, M, DOT, C2, BANK CHARGES and PADS are fees, not products';
 comment on column orders.invoice_date is 'Date and time of the order';
-comment on column orders.price is 'Price of one item in GBP';
+comment on column orders.price is 'Selling price of one item in GBP, not the cost';
 comment on column orders.country is 'Country in English, for example Germany, United Kingdom, EIRE(Ireland)';
 comment on column orders.total_amount is 'Revenue of this row in GBP (quantity * price)';
 
@@ -89,5 +89,8 @@ comment on table country_sales is 'One row per country, whole period';
 comment on table customer_segments is 'One row per customer, whole period';
 comment on column customer_segments.recency_days is 'Days since the last order';
 comment on column customer_segments.frequency is 'Number of orders';
-comment on column customer_segments.monetary_value is 'Total revenue of this customer in GBP';
+comment on column customer_segments.monetary_value is 'Total revenue of this customer in GBP over the whole period, not for a single month';
 comment on column customer_segments.customer_segment is 'One of: Champions, Loyal Customers, Potential Loyalists, New Customer, At Risk, Cannot Lose Them, Promising, Hibernating, Others'; 
+comment on column country_sales.avg_order_value is 'Average revenue per order (not per row) in GBP. Use this for the average order value';
+comment on column daily_sales.avg_order_value is 'Average revenue per order (not per row) on this day in GBP';
+comment on column customer_segments.monetary_value is'Total revenue of this customer in GBP over the year, not for a single month';

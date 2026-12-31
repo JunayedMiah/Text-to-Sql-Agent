@@ -56,6 +56,7 @@ def run_evaluation(questions: list[dict], agent: SQLAgent, name: str) -> float:
                 "id": item["id"],
                 "question": item["question"],
                 "correct": correct,
+                "reason": answer.reason,
                 "sql": answer.sql,
                 "expected_sql": item["sql"],
                 "attempts": answer.attempts,

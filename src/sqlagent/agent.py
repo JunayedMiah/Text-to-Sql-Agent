@@ -23,8 +23,18 @@ Rules:
 - Give every calculated column a short name with AS.
 - Use only the tables and columns listed above.
 - If the tables do not contain the needed information, set "sql" to null and give the reason.
+- If one table already has the answer, use only that table. Join only when it is really needed.
+- Write a month as text with strftime(date_column, '%Y-%m')
 
-Answer only with JSON: {{"sql": "..." or null, "reason": "one short sentence"}}"""
+Examples:
+Question: Which day had the fewest orders? Return only the date.
+{{"reason": "daily_sales has total_orders for each day", "sql": "SELECT sale_date FROM daily_sales ORDER BY total_orders LIMIT 1"}}
+Question: How many items did At Risk customers buy in May 2011?
+{{"reason": "orders has quantity and date, customer_segments has the segment, so join them", "sql": "SELECT SUM(o.quantity) AS items FROM orders o JOIN customer_segments s ON o.customer_id = s.customer_id WHERE s.customer_segment = 'At Risk' AND strftime(o.invoice_date, '%Y-%m') = '2011-05'"}}
+Question: How many employees do we have?
+{{"reason": "no table contains employees", "sql": null}}
+
+Answer only with JSON, like in the examples. First the reason, then the SQL."""  # noqa: E501
 
 
 @dataclass
