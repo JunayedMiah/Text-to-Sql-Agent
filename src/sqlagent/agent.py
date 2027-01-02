@@ -72,7 +72,7 @@ class SQLAgent:
                 answer.sql, answer.reason = data["sql"], data.get("reason", "")
                 if answer.sql is not None:
                     answer.result = run_sql(answer.sql)
-                    answer.chart = make_chart(answer.result)
+                    answer.chart = make_chart(answer.result, question, answer.sql)
                 break
             except (ValueError, KeyError, TypeError, UnsafeSQLError, duckdb.Error) as error:
                 message = f"{type(error).__name__}: {error}"
