@@ -86,3 +86,8 @@ Then open http://localhost:8501.
   wrong result, or no result after three attempts.
 
 Data: [Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii), UCI Machine Learning Repository.
+
+## Author
+
+**Md Junayed Miah** · M.Sc. Data Science, FAU Erlangen-Nürnberg
+[LinkedIn](https://www.linkedin.com/in/md-junayed-miah/) · [GitHub](https://github.com/JunayedMiah)
